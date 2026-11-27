@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alexandre Amoedo Amorim</title>
+<meta name="description" content="Senior frontend engineer building React and TypeScript products that work in every language.">
+<meta property="og:title" content="Alexandre Amoedo Amorim">
+<meta property="og:description" content="Senior frontend engineer building React and TypeScript products that work in every language.">
+<meta property="og:type" content="profile">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232550c4'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@500&family=IBM+Plex+Sans+Devanagari:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #141a24;
+  --muted: #5a6475;
+  --line: #dde2ea;
+  --accent: #2550c4;
+  --accent-soft: #e6ecfb;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Arabic", "IBM Plex Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f131a; --surface: #161c26; --ink: #e7ebf2; --muted: #9aa5b8;
+    --line: #273042; --accent: #8eaaff; --accent-soft: #1c2944;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3.5rem 4rem;
+}
+.page { max-width: 46rem; margin: 0 auto; display: grid; gap: 3.25rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }
+h2 {
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
+  padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); margin-bottom: 1.25rem;
+}
+p { margin: 0; max-width: 65ch; }
+
+/* Hero */
+.hero { display: grid; gap: 1.1rem; }
+.greetings { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; margin: 0; padding: 0; list-style: none; }
+.greetings li {
+  font-size: 0.85rem; font-weight: 500; color: var(--accent);
+  background: var(--accent-soft); padding: 0.15rem 0.6rem; border-radius: 999px;
+}
+.greetings li[lang="ar"] { font-family: "IBM Plex Sans Arabic", var(--font-body); }
+.greetings li[lang="hi"] { font-family: "IBM Plex Sans Devanagari", var(--font-body); }
+.role { font-size: 1.15rem; font-weight: 500; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-family: var(--font-mono); font-size: 0.85rem; }
+
+/* Figures */
+.figures {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+}
+.figure { background: var(--surface); padding: 1rem 1rem 0.9rem; display: grid; gap: 0.15rem; }
+.figure b { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.figure span { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+
+/* Work areas */
+.log { list-style: none; margin: 0; padding: 0; display: grid; }
+.log .label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); padding-top: 0.25rem; }
+.log li {
+  display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem;
+  padding: 0.95rem 0; border-bottom: 1px solid var(--line);
+}
+.log li:first-child { padding-top: 0; }
+.log h3 { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 600; }
+.log p { color: var(--muted); font-size: 0.93rem; }
+
+/* Experience */
+.jobs { display: grid; gap: 1.5rem; }
+.job { display: grid; gap: 0.35rem; }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; }
+.job-head h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.job-head time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.job p { color: var(--muted); font-size: 0.95rem; }
+
+/* Skills */
+.skills { display: grid; gap: 0.9rem; margin: 0; }
+.skill-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline; }
+.skill-row dt { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.skill-row dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag { font-size: 0.85rem; border: 1px solid var(--line); background: var(--surface); padding: 0.1rem 0.55rem; border-radius: 6px; }
+
+footer { font-size: 0.82rem; color: var(--muted); font-family: var(--font-mono); }
+
+@media (max-width: 640px) {
+  body { padding-block: 2.25rem 3rem; }
+  .page { gap: 2.5rem; }
+  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  .skill-row { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .greetings li { transition: transform 0.15s ease; }
+  .greetings li:hover { transform: translateY(-1px); }
+}
+
+/* Print / save as PDF: a light, compact one-to-two-page resume */
+@media print {
+  :root {
+    --bg: #fff; --surface: #fff; --ink: #000; --muted: #333;
+    --line: #ccc; --accent: #1d3f9e; --accent-soft: #eef2fc;
+  }
+  @page { margin: 14mm 16mm; }
+  body { padding: 0; font-size: 10.5pt; line-height: 1.45; }
+  .page { max-width: none; gap: 1.4rem; }
+  h1 { font-size: 26pt; }
+  h2 { margin-bottom: 0.6rem; padding-bottom: 0.3rem; }
+  .greetings { display: none; }
+  .figures { border-radius: 0; }
+  .figure { padding: 0.5rem 0.7rem; }
+  .figure b { font-size: 16pt; }
+  .log li { padding: 0.45rem 0; break-inside: avoid; }
+  .job, .skill-row { break-inside: avoid; }
+  section { break-inside: auto; }
+  h2 { break-after: avoid; }
+  .links a::after { content: ""; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <ul class="greetings" aria-label="Interface languages I have shipped">
+      <li lang="en">Hello</li>
+      <li lang="pt">Olá</li>
+      <li lang="es">Hola</li>
+      <li lang="fr">Bonjour</li>
+      <li lang="hi">नमस्ते</li>
+      <li lang="ar" dir="rtl">مرحبا</li>
+    </ul>
+    <h1>Alexandre Amoedo Amorim</h1>
+    <p class="role">Senior frontend engineer at Meedan, building Suwali</p>
+    <p class="lede">I build the React and TypeScript side of an AI knowledge platform that newsrooms and civil-society groups use to answer their communities. I wrote its first frontend commit and have shaped its architecture since, from data loading to the pipeline that ships it in six languages.</p>
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/amoedoamorim">github.com/amoedoamorim</a>
+      <a href="https://github.com/meedan/suwali-open">Suwali source code</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="figures-h">
+    <h2 id="figures-h">Since May 2025</h2>
+    <div class="figures">
+      <div class="figure"><b>229</b><span>commits merged to main</span></div>
+      <div class="figure"><b>586</b><span>pull requests reviewed</span></div>
+      <div class="figure"><b>6</b><span>interface languages, one right-to-left</span></div>
+      <div class="figure"><b>3</b><span>apps contributed to: React, Rails, CI</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="work-h">
+    <h2 id="work-h">Where I contribute</h2>
+    <ul class="log">
+      <li>
+        <span class="label">Architecture</span>
+        <div>
+          <h3>Frontend foundations</h3>
+          <p>Designing React and TypeScript apps from the first commit: routing, authentication and sessions, server-state management with TanStack Query, and typed network and service layers that a team can build on for years.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Product</span>
+        <div>
+          <h3>Complex features, end to end</h3>
+          <p>Interactive views for conversations and message flows, rich-text editing, AI-generated summaries, onboarding, and multi-step data-import wizards, plus the Rails APIs and ingestion jobs behind them.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Localization</span>
+        <div>
+          <h3>Products that work in every language</h3>
+          <p>Internationalization built in from day one, right-to-left layouts, and automated translation pipelines that combine translation platforms with machine and AI translation.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Reliability</span>
+        <div>
+          <h3>Apps that fail gracefully</h3>
+          <p>Error boundaries, clear feedback when the backend is unreachable or a session expires, and error monitoring that surfaces problems before users report them.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Performance</span>
+        <div>
+          <h3>Fast and secure by default</h3>
+          <p>Bundle-size budgets, code splitting, efficient list rendering and caching, alongside security headers and Content Security Policy.</p>
+        </div>
+      </li>
+      <li>
+        <span class="label">Team</span>
+        <div>
+          <h3>Making the people around me faster</h3>
+          <p>Code review at scale, CI workflows, shared conventions and lint rules, and practical guardrails for working with AI coding agents.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <div class="jobs">
+      <div class="job">
+        <div class="job-head">
+          <h3>Meedan · Suwali</h3>
+          <time datetime="2025-05">May 2025 – present</time>
+        </div>
+        <p>Frontend lead in practice on a multi-tenant AI knowledge platform: own the frontend architecture and localization, carry much of the team's code review, and ship backend features in Rails.</p>
+      </div>
+      <!-- Add earlier roles here, copying the .job block above. -->
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">Tools</h2>
+    <dl class="skills">
+      <div class="skill-row">
+        <dt>Frontend</dt>
+        <dd><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">TanStack Query</span><span class="tag">Vitest</span><span class="tag">ESLint plugins</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Backend</dt>
+        <dd><span class="tag">Ruby on Rails</span><span class="tag">PostgreSQL</span><span class="tag">Sidekiq</span><span class="tag">REST APIs</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Platform</dt>
+        <dd><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Sentry</span><span class="tag">nginx and CSP</span></dd>
+      </div>
+      <div class="skill-row">
+        <dt>Specialties</dt>
+        <dd><span class="tag">Internationalization</span><span class="tag">Right-to-left UI</span><span class="tag">Crowdin</span><span class="tag">Multi-tenant SaaS</span><span class="tag">AI coding agents</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <footer>Figures from the Suwali repository, May 2025 to November 2026.</footer>
+</main>
+</body>
+</html>
